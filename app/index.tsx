@@ -29,6 +29,10 @@ export default function Page() {
   const theme = useTheme();
   const [user, setUser] = useState<FirebaseAuthTypes.User | null>(null);
   const rc = useRC();
+  const recaptchaKey = Platform.select({
+    android: process.env.EXPO_PUBLIC_RECAPTCHA_ANDROID_KEY,
+    ios: process.env.EXPO_PUBLIC_RECAPTCHA_IOS_KEY,
+  });
 
   useDeviceToken();
 
@@ -58,7 +62,7 @@ export default function Page() {
             Subscribe
           </Button>
         ))}
-      <VerifyRecaptcha />
+      {recaptchaKey ? <VerifyRecaptcha /> : null}
     </ScrollView>
   );
 }

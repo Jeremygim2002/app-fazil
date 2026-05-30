@@ -1,5 +1,5 @@
 import AppleLogin from '@/auth/apple-login/AppleLogin';
-import { useColorScheme, View } from 'react-native';
+import { View } from 'react-native';
 import GoogleLogin from '@/auth/google-login/GoogleLogin';
 import { useTheme } from 'react-native-paper';
 

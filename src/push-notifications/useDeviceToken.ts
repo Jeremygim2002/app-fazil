@@ -12,19 +12,25 @@ const useDeviceToken = () => {
     }
     try {
       const fcm = await firebase.getDevicePushToken();
-      console.log(`Calling ${process.env.EXPO_PUBLIC_API_URL}/device-token/register`);
-      await fetch(`${process.env.EXPO_PUBLIC_API_URL}/device-token/register`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${await firebase.auth().currentUser?.getIdToken()}`,
-        },
-        body: JSON.stringify({ token: fcm }),
-      })
-        .then(() => console.log('Registered!'))
-        .catch((e) => {
-          console.warn('Failed to register device token with backend:', e);
-        });
+      const apiUrl = process.env.EXPO_PUBLIC_API_URL;
+      const idToken = await firebase.auth().currentUser?.getIdToken();
+
+      if (apiUrl && idToken) {
+        console.log(`Calling ${apiUrl}/device-token/register`);
+        await fetch(`${apiUrl}/device-token/register`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({ token: fcm }),
+        })
+          .then(() => console.log('Registered!'))
+          .catch((e) => {
+            console.warn('Failed to register device token with backend:', e);
+          });
+      }
+
       console.debug('FCM token:', fcm);
       setToken(fcm);
     } catch (e) {

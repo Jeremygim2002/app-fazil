@@ -1,5 +1,5 @@
 import React from 'react';
-import { Value } from '@/google-login/types';
+import { Value } from './types';
 import firebase from '@/firebase/firebaseNative';
 import rnfb from '@react-native-firebase/auth';
 
